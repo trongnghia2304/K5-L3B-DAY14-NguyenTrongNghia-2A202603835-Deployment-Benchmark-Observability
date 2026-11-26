@@ -26,6 +26,9 @@ RUN chown -R agent:agent /app
 USER agent
 
 ENV PATH=/home/agent/.local/bin:$PATH
+# User "agent" có HOME=/app (useradd -d /app) nên mặc định Python tìm user site-packages
+# ở /app/.local → không thấy uvicorn. Chỉ rõ nơi đã copy package từ stage builder.
+ENV PYTHONUSERBASE=/home/agent/.local
 ENV PYTHONPATH=/app
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
