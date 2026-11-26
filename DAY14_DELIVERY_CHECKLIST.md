@@ -1,12 +1,12 @@
-#  Delivery Checklist — Day 14 Lab Submission
+# Delivery Checklist — Day 14 Lab Submission
 
-> **Student Name:** _________________________  
-> **Student ID:** _________________________  
-> **Date:** _________________________
+> **Student Name:** Nguyễn Trọng Nghĩa  
+> **Student ID:** 2A202603835  
+> **Date:** 26/11/2026
 
 ---
 
-##  Submission Requirements
+## Submission Requirements
 
 Submit a **GitHub repository** containing:
 
@@ -20,24 +20,29 @@ Create a file `MISSION_ANSWERS.md` with your answers to all exercises:
 ## Part 1: Localhost vs Production
 
 ### Exercise 1.1: Anti-patterns found
+
 1. [Your answer]
 2. [Your answer]
-...
+   ...
 
 ### Exercise 1.3: Comparison table
+
 | Feature | Develop | Production | Why Important? |
-|---------|---------|------------|----------------|
+| ------- | ------- | ---------- | -------------- |
 | Config  | ...     | ...        | ...            |
+
 ...
 
 ## Part 2: Docker
 
 ### Exercise 2.1: Dockerfile questions
+
 1. Base image: [Your answer]
 2. Working directory: [Your answer]
-...
+   ...
 
 ### Exercise 2.3: Image size comparison
+
 - Develop: [X] MB
 - Production: [Y] MB
 - Difference: [Z]%
@@ -45,20 +50,24 @@ Create a file `MISSION_ANSWERS.md` with your answers to all exercises:
 ## Part 3: Cloud Deployment
 
 ### Exercise 3.1: Railway deployment
+
 - URL: https://your-app.railway.app
 - Screenshot: [Link to screenshot in repo]
 
 ## Part 4: API Security
 
 ### Exercise 4.1-4.3: Test results
+
 [Paste your test outputs]
 
 ### Exercise 4.4: Cost guard implementation
+
 [Explain your approach]
 
 ## Part 5: Scaling & Reliability
 
 ### Exercise 5.1-5.5: Implementation notes
+
 [Your explanations and test results]
 ```
 
@@ -90,16 +99,17 @@ your-repo/
 ```
 
 **Requirements:**
--  **`python check_production_ready.py` báo `PASS 12/12`** (chạy đầy đủ, có Docker) — dán phần "📋 Checklist Deliverable" của output vào `MISSION_ANSWERS.md`
--  All code runs without errors
--  Multi-stage Dockerfile (image < 500 MB)
--  API key authentication
--  Rate limiting (10 req/min)
--  Cost guard ($10/month)
--  Health + readiness checks
--  Graceful shutdown
--  Stateless design (Redis)
--  No hardcoded secrets
+
+- **`python check_production_ready.py` báo `PASS 12/12`** (chạy đầy đủ, có Docker) — dán phần "📋 Checklist Deliverable" của output vào `MISSION_ANSWERS.md`
+- All code runs without errors
+- Multi-stage Dockerfile (image < 500 MB)
+- API key authentication
+- Rate limiting (10 req/min)
+- Cost guard ($10/month)
+- Health + readiness checks
+- Graceful shutdown
+- Stateless design (Redis)
+- No hardcoded secrets
 
 ---
 
@@ -111,20 +121,24 @@ Create a file `DEPLOYMENT.md` with your deployed service information:
 # Deployment Information
 
 ## Public URL
+
 https://your-agent.railway.app
 
 ## Platform
+
 Railway / Render / Cloud Run
 
 ## Test Commands
 
 ### Health Check
+
 ```bash
 curl https://your-agent.railway.app/health
 # Expected: {"status": "ok"}
 ```
 
 ### API Test (with authentication)
+
 ```bash
 curl -X POST https://your-agent.railway.app/ask \
   -H "X-API-Key: YOUR_KEY" \
@@ -133,12 +147,14 @@ curl -X POST https://your-agent.railway.app/ask \
 ```
 
 ## Environment Variables Set
+
 - PORT
 - REDIS_URL
 - AGENT_API_KEY
 - LOG_LEVEL
 
 ## Screenshots
+
 - [Deployment dashboard](screenshots/dashboard.png)
 - [Service running](screenshots/running.png)
 - [Test results](screenshots/test.png)
@@ -169,17 +185,18 @@ your-repo/
 ```
 
 **Requirements:**
--  Load test ở 4 mức concurrency, có p50/p95/p99 và đối chiếu SLO
--  Eval v1 vs v2, sửa knowledge base để v2 đạt 100% không regression
--  Dashboard Grafana có tải, 1 trace chậm + 1 trace lỗi trong Jaeger
--  Ít nhất 2 alert firing, ghi lại thời gian phát hiện
--  Số liệu trong report khớp với file JSON/CSV
+
+- Load test ở 4 mức concurrency, có p50/p95/p99 và đối chiếu SLO
+- Eval v1 vs v2, sửa knowledge base để v2 đạt 100% không regression
+- Dashboard Grafana có tải, 1 trace chậm + 1 trace lỗi trong Jaeger
+- Ít nhất 2 alert firing, ghi lại thời gian phát hiện
+- Số liệu trong report khớp với file JSON/CSV
 
 > **Cách tính điểm:** tổng thô 120 (40 + 60 + 20), quy đổi về thang 100.
 
 ---
 
-##  Pre-Submission Checklist
+## Pre-Submission Checklist
 
 - [ ] Repository is public (or instructor has access)
 - [ ] `MISSION_ANSWERS.md` completed with all exercises
@@ -196,7 +213,7 @@ your-repo/
 
 ---
 
-##  Self-Test
+## Self-Test
 
 Before submitting, verify your deployment:
 
@@ -214,9 +231,9 @@ curl -H "X-API-Key: YOUR_KEY" https://your-app.railway.app/ask \
 # Should return 200
 
 # 4. Rate limiting
-for i in {1..15}; do 
+for i in {1..15}; do
   curl -H "X-API-Key: YOUR_KEY" https://your-app.railway.app/ask \
-    -X POST -d '{"user_id":"test","question":"test"}'; 
+    -X POST -d '{"user_id":"test","question":"test"}';
 done
 # Should eventually return 429
 
@@ -228,7 +245,7 @@ python eval/run_eval.py --min-accuracy 1.0
 
 ---
 
-##  Submission
+## Submission
 
 **Submit your GitHub repository URL:**
 
@@ -238,7 +255,7 @@ https://github.com/your-username/day14-agent-deployment
 
 ---
 
-##  Quick Tips
+## Quick Tips
 
 1.  Test your public URL from a different device
 2.  Make sure repository is public or instructor has access
@@ -249,7 +266,7 @@ https://github.com/your-username/day14-agent-deployment
 
 ---
 
-##  Need Help?
+## Need Help?
 
 - Check [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
 - Review [CODE_LAB.md](CODE_LAB.md)
